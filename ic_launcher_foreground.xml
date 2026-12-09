@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.78" android:scaleY="0.78" android:pivotX="54" android:pivotY="54">
+        <path android:strokeColor="#FFC857" android:strokeWidth="3.2" android:strokeLineCap="round"
+            android:pathData="M37,50 L24,43 M36,62 L22,62 M38,74 L25,83 M71,50 L84,43 M72,62 L86,62 M70,74 L83,83" />
+        <path android:fillColor="#FFC857"
+            android:pathData="M54,38 C66,38 72,50 72,62 C72,76 64,84 54,84 C44,84 36,76 36,62 C36,50 42,38 54,38 Z" />
+        <path android:fillColor="#FFC857"
+            android:pathData="M47,31 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0 Z" />
+        <path android:fillColor="#FFC857"
+            android:pathData="M52,26 C52,17 56,12 63,12 C59,16 58,20 57,26 Z" />
+        <path android:strokeColor="#0A3B2C" android:strokeWidth="1.8" android:strokeLineCap="round"
+            android:pathData="M54,41 L54,84" />
+    </group>
+</vector>
