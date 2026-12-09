@@ -12,13 +12,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Ekstrak project.zip
+      - name: Cari project (zip atau file langsung)
         run: |
           set -e
-          test -f project.zip || { echo "project.zip tidak ditemukan di root repo"; exit 1; }
-          rm -rf _build && mkdir _build
-          unzip -q project.zip -d _build
-          ROOT=$(dirname "$(find _build -name settings.gradle.kts | head -n 1)")
+          echo "Isi repo:"; ls -la
+          if [ -f settings.gradle.kts ]; then
+            ROOT="."
+            echo "Project ditemukan langsung di root repo"
+          else
+            ZIP=$(find . -maxdepth 2 -iname "*.zip" | head -n 1)
+            if [ -z "$ZIP" ]; then
+              echo "Tidak ada file .zip dan tidak ada settings.gradle.kts di repo."
+              echo "Upload zip project ke root repo, atau upload isi project-nya langsung."
+              exit 1
+            fi
+            echo "Mengekstrak: $ZIP"
+            rm -rf _build && mkdir _build
+            unzip -q "$ZIP" -d _build
+            ROOT=$(dirname "$(find _build -name settings.gradle.kts | head -n 1)")
+          fi
           echo "Project root: $ROOT"
           echo "PROJECT_DIR=$ROOT" >> "$GITHUB_ENV"
 
